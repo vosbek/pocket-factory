@@ -1,0 +1,20 @@
+{
+  "name": "pocket-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small software factory that turns an address into a Pocket City drawing, behind a password, with fences, guardrails and a hard budget.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/serve.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\" \"patterns/agent-per-run/*.test.mjs\"",
+    "verify": "node verification/check.mjs",
+    "gardener": "node factory/gardener.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  }
+}

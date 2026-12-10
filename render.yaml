@@ -1,0 +1,29 @@
+# Render blueprint. Secrets are entered in the Render dashboard (sync: false), never committed.
+# The disk keeps runs, drawings and the budget ledger across deploys: without it the $100 ledger would reset.
+services:
+  - type: web
+    name: pocket-factory
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: pocket-factory-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: SITE_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MODEL_MODE
+        value: "off"            # switch to "claude" only after approving spend
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TOTAL_CAP_USD
+        value: "100"
+      - key: RUN_CAP_USD
+        value: "0.75"
+      - key: RUNS_PER_DAY
+        value: "25"
+      - key: SHARE_PUBLIC
+        value: "true"

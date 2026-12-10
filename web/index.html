@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Pocket Factory</title>
+<link rel="stylesheet" href="/board.css">
+<script src="/board.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Pocket Factory">
+    <div class="ws">
+      <div class="logo" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 11 L7 2 L12 11Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="8.2" r="1.4" fill="#F2A21B"/></svg></div>
+      <div><b>Pocket Factory</b><span>Pocket City drawings</span></div>
+    </div>
+    <div class="nav">
+      <a href="#runs" data-nav="runs"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span>Runs</span><span class="n" id="nav-runs"></span></a>
+      <h6>What keeps runs safe</h6>
+      <a href="#safety" data-nav="safety"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/><path d="M5.8 8.2l1.6 1.6 3-3.2"/></svg><span>Fence, guardrails, budget</span></a>
+    </div>
+    <div class="budget" id="budget" aria-live="polite"></div>
+    <form method="post" action="/logout" class="out"><button type="submit">Sign out</button></form>
+  </nav>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+</body>
+</html>

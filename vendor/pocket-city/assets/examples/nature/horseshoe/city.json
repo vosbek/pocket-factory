@@ -1,0 +1,388 @@
+{
+ "name": "Horseshoe Bend",
+ "title": "Horseshoe Bend, Arizona",
+ "region": "Arizona",
+ "place": "Colorado River · Glen Canyon",
+ "timezone": "America/Phoenix",
+ "terrain": {
+  "rock": [
+   "#a65745",
+   "#bc684a",
+   "#cb754e",
+   "#dc8958",
+   "#e7a56e"
+  ],
+  "ground": [
+   "#c28c60",
+   "#dba375",
+   "#e7b582",
+   "#edc297"
+  ],
+  "bed": 28,
+  "banding": 0.12,
+  "streak": 0.075,
+  "castShade": 0.8,
+  "riparian": {
+   "colour": "#8f9a58",
+   "reach": 42,
+   "mix": 0.35
+  },
+  "deepAt": 52,
+  "levels": [
+   0.5,
+   0.66,
+   0.84,
+   1,
+   1.12
+  ],
+  "cuts": [
+   0.4,
+   0.62,
+   0.8,
+   1.12
+  ],
+  "ink": "#4e2119",
+  "inkMix": 0.78,
+  "edgeMetres": 2.2,
+  "bedAlpha": 0.2,
+  "crackAlpha": 0,
+  "facet": 0,
+  "rockTan": 0.8,
+  "facetVar": 0.07,
+  "crease": 0.88,
+  "creaseAlpha": 0.22,
+  "blockVar": 0.11,
+  "blockHue": 0.5,
+  "patches": 0.38,
+  "blockPx": 38,
+  "shoreSlope": 0.2,
+  "shoreReach": 14,
+  "blockInk": 0.27,
+  "crackWidth": 0.85,
+  "sandInk": 0.42,
+  "groundInk": "#9a5f45",
+  "pathWidth": 2.4,
+  "sandstone": true,
+  "slab": 0.026,
+  "stipple": 0.58
+ },
+ "palette": {
+  "water": "#378579",
+  "shallow": "#95bab0",
+  "deep": "#22695f",
+  "scrub": "#a3a868",
+  "path": "#fff1d0",
+  "road": "#b5a9a8",
+  "shadow": "#65516b",
+  "light": "#ffe6b4",
+  "foam": "#e2f3ea",
+  "waterInk": "#235660"
+ },
+ "plants": {
+  "shrub": {
+   "h": 1.8,
+   "r": 1.7,
+   "cols": [
+    "#8a9655",
+    "#7a8a4b",
+    "#9aa35e"
+   ]
+  }
+ },
+ "labels": {
+  "kinds": [
+   "peak",
+   "viewpoint"
+  ],
+  "hide": [
+   "Viewpoint Colorado River",
+   "Viewpoint Escarpment"
+  ],
+  "rename": {
+   "Horseshoe Bend Viewpoint": "Horseshoe Bend overlook"
+  },
+  "extra": [
+   {
+    "x": -216,
+    "y": 361,
+    "name": "Colorado River",
+    "kind": "place"
+   }
+  ],
+  "named": true
+ },
+ "seasonLabel": "Season",
+ "seasons": [
+  {
+   "id": "summer",
+   "label": "Summer",
+   "note": {
+    "text": "Summers are extremely hot with little, if any, shade.",
+    "source": "National Park Service, Glen Canyon",
+    "url": "https://www.nps.gov/glca/planyourvisit/weather.htm"
+   }
+  },
+  {
+   "id": "monsoon",
+   "label": "Monsoon",
+   "icon": "autumn",
+   "wet": true,
+   "wx": "rain",
+   "cool": 0.5,
+   "note": {
+    "text": "Heavy rains and flash flooding are possible during the summer and fall monsoons.",
+    "source": "National Park Service, Glen Canyon",
+    "url": "https://www.nps.gov/glca/planyourvisit/weather.htm"
+   },
+   "clouds": {
+    "count": 6,
+    "size": 150,
+    "width": 0.5,
+    "height": 35,
+    "speed": 10,
+    "wind": [
+     1,
+     0.45
+    ],
+    "colour": "#f2f3f7",
+    "shade": "#9da3b8",
+    "dark": 0.45
+   }
+  }
+ ],
+ "months": [
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "monsoon",
+  "monsoon",
+  "monsoon",
+  "summer",
+  "summer",
+  "summer"
+ ],
+ "cameras": {
+  "iso": {
+   "yaw": 6,
+   "pitch": 41,
+   "zoom": 0.178,
+   "x": -95,
+   "y": -60,
+   "z": 177
+  },
+  "rimReveal": {
+   "yaw": -8,
+   "pitch": 52,
+   "zoom": 0.158,
+   "x": -105,
+   "y": -60,
+   "z": 175
+  },
+  "bird": {
+   "yaw": -8,
+   "pitch": 70,
+   "zoom": 0.085,
+   "x": 0,
+   "y": 0,
+   "z": 120
+  }
+ },
+ "views": [
+  {
+   "id": "rim",
+   "label": "Across the bend",
+   "camera": {
+    "yaw": -8,
+    "pitch": 52,
+    "zoom": 0.158,
+    "x": -105,
+    "y": -60,
+    "z": 175
+   }
+  },
+  {
+   "id": "overlook",
+   "label": "From the overlook",
+   "camera": {
+    "yaw": 0,
+    "pitch": 30,
+    "zoom": 5.12,
+    "x": 505,
+    "y": 5,
+    "z": 344
+   }
+  },
+  {
+   "id": "peninsula",
+   "label": "The peninsula",
+   "camera": {
+    "yaw": 88,
+    "pitch": 40,
+    "zoom": 0.15,
+    "x": -60,
+    "y": 160,
+    "z": 120
+   }
+  },
+  {
+   "id": "boat",
+   "label": "Aboard the raft",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "z": 2,
+    "zoom": 15,
+    "yaw": 155,
+    "pitch": 55
+   }
+  }
+ ],
+ "legend": [
+  {
+   "name": "Colorado River",
+   "source": "OpenStreetMap",
+   "count": "",
+   "icon": "water",
+   "camera": {
+    "yaw": 178,
+    "pitch": 27,
+    "zoom": 0.2,
+    "x": -380,
+    "y": -560,
+    "z": 60
+   }
+  },
+  {
+   "name": "Canyon walls",
+   "source": "Elevation data",
+   "count": "305 m",
+   "icon": "landmark",
+   "camera": {
+    "yaw": 8,
+    "pitch": 30,
+    "zoom": 0.2,
+    "x": 150,
+    "y": -60,
+    "z": 220
+   }
+  },
+  {
+   "name": "Horseshoe Bend Trail",
+   "source": "OpenStreetMap",
+   "count": "2.4 km",
+   "icon": "streets",
+   "camera": {
+    "yaw": 40,
+    "pitch": 40,
+    "zoom": 0.2,
+    "x": 600,
+    "y": -150,
+    "z": 380
+   }
+  },
+  {
+   "name": "Desert scrub",
+   "source": "Illustrative",
+   "count": "",
+   "icon": "trees",
+   "camera": {
+    "yaw": 40,
+    "pitch": 34,
+    "zoom": 0.3,
+    "x": 620,
+    "y": 250,
+    "z": 380
+   }
+  }
+ ],
+ "notes": [
+  {
+   "title": "An entrenched meander",
+   "text": "Around 5 million years ago the Colorado Plateau rose, and the meandering rivers that crossed it were trapped in their beds. Here the Colorado River cut down through the sandstone into a 270° horseshoe-shaped curve roughly 1,000 ft (305 m) deep.",
+   "links": [
+    {
+     "label": "National Park Service",
+     "url": "https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm"
+    }
+   ]
+  },
+  {
+   "title": "The trail and the overlook",
+   "text": "The hike to the overlook is 1.5 miles (2.4 km) round trip over a hardened path, with two shade structures along the way and none at the overlook. Much of the rim is open to the 1,000-foot drop.",
+   "links": [
+    {
+     "label": "National Park Service",
+     "url": "https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm"
+    }
+   ]
+  },
+  {
+   "title": "High desert weather",
+   "text": "Precipitation is generally light, less than 6 inches (15.2 cm) a year, though heavy rains and flash flooding are possible during the summer and fall monsoons. Fall is usually mild; spring is variable, with long spells of wind.",
+   "links": [
+    {
+     "label": "National Park Service",
+     "url": "https://www.nps.gov/glca/planyourvisit/weather.htm"
+    }
+   ]
+  },
+  {
+   "title": "What is illustrative",
+   "text": "Measured: the shape of the land (elevation data, one sample every 6.6 m, no vertical exaggeration), the river, the trails and the named points. Drawn by eye: the rock and water colours, the rock beds and streaks on the cliffs, the green along the banks, each shrub, the shade (one fixed sun), the light of each season and the rain.",
+   "links": [
+    {
+     "label": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/#map=15/36.8813/-111.5158"
+    }
+   ]
+  },
+  {
+   "title": "Colorado River rafts",
+   "text": "Wilderness River Adventures describes a 32 ft × 11 ft 6 in smooth-water raft with inflatable tubes, an aluminium hull and an outboard. Its fittings, colours, passengers and trips here are illustrative.",
+   "links": [
+    {
+     "label": "Wilderness River Adventures · Our rafts",
+     "url": "https://www.riveradventures.com/plan/our-rafts"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "label": "Terrain tiles: AWS Open Data (USGS 3DEP)",
+   "url": "https://registry.opendata.aws/terrain-tiles/"
+  }
+ ],
+ "visitors": {
+  "viewpoints": {
+   "Horseshoe Bend Viewpoint": {
+    "crowd": 11,
+    "reach": 150,
+    "rail": 26
+   },
+   "*": {
+    "crowd": 4,
+    "reach": 70
+   }
+  },
+  "trail": {
+   "near": 160,
+   "per100m": 14
+  },
+  "river": {
+   "rafts": 3,
+   "kayaks": 6
+  },
+  "camps": {
+   "9 Mile": {
+    "tents": 3,
+    "kayaks": 2
+   }
+  }
+ },
+ "clouds": false,
+ "maxZoom": 108
+}

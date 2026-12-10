@@ -1,0 +1,12 @@
+{
+  "name": "pocket-factory-agent-per-run",
+  "private": true,
+  "type": "module",
+  "description": "Pattern B: one Claude agent per run, running the Pocket City skill as it is, inside fences. Not wired into the site.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337"
+  }
+}

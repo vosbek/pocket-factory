@@ -1,0 +1,361 @@
+{
+ "name": "Rhine Falls",
+ "title": "Rhine Falls, Switzerland",
+ "region": "Schaffhausen and Zurich",
+ "place": "Rhine · Neuhausen and Laufen-Uhwiesen",
+ "timezone": "Europe/Zurich",
+ "terrain": {
+  "rock": [
+   "#8d8a83",
+   "#9e9a91",
+   "#b0aba0",
+   "#c2bcb0",
+   "#d2ccbf"
+  ],
+  "ground": [
+   "#90a467",
+   "#a0b777",
+   "#b1c382",
+   "#c0cf94"
+  ],
+  "bed": 14,
+  "banding": 0,
+  "streak": 0,
+  "castShade": 0.8,
+  "riparian": {
+   "colour": "#689344",
+   "reach": 12,
+   "mix": 0.4,
+   "bushColours": [
+    [
+     "#486e44",
+     "#6e9649",
+     "#9eba62"
+    ],
+    [
+     "#3e6b49",
+     "#5e914f",
+     "#92b862"
+    ]
+   ]
+  },
+  "deepAt": 6,
+  "levels": [
+   0.5,
+   0.66,
+   0.84,
+   1,
+   1.12
+  ],
+  "cuts": [
+   0.4,
+   0.62,
+   0.8,
+   1.12
+  ],
+  "ink": "#2f3430",
+  "inkMix": 0.78,
+  "edgeMetres": 1.2,
+  "bedAlpha": 0,
+  "crackAlpha": 0,
+  "facet": 0,
+  "rockTan": 0.8,
+  "facetVar": 0.07,
+  "crease": 0.88,
+  "creaseAlpha": 0.55,
+  "blockVar": 0.26,
+  "blockHue": 0.5,
+  "patches": 0.45,
+  "blockPx": 38,
+  "shoreSlope": 0.35,
+  "shoreReach": 1.6,
+  "blockInk": 0.8,
+  "crackWidth": 0.85,
+  "sandInk": 0,
+  "turf": true,
+  "stipple": 0.1,
+  "groundInk": "#5f6a4a",
+  "waterSmooth": 2,
+  "fallsAt": 0.35,
+  "foamReach": 32,
+  "calmStreaks": 0.35,
+  "mistSpacing": 8,
+  "fallsDrop": 3,
+  "treeColours": [
+   "#609a56",
+   "#85b24e",
+   "#a0b84d",
+   "#67a753"
+  ],
+  "pathWidth": 1.14
+ },
+ "palette": {
+  "water": "#3d8c86",
+  "shallow": "#6db0a0",
+  "deep": "#286a6c",
+  "scrub": "#a3a868",
+  "path": "#efe9dc",
+  "road": "#b9b6ae",
+  "shadow": "#2c3a3a",
+  "light": "#fff0d6",
+  "foam": "#f3faf6",
+  "waterInk": "#1f4f52"
+ },
+ "plants": {},
+ "labels": {
+  "kinds": [],
+  "named": true,
+  "extra": [
+   {
+    "x": -12,
+    "y": -28,
+    "name": "Rhine Falls",
+    "kind": "waterfall"
+   },
+   {
+    "x": 16,
+    "y": 21,
+    "name": "Rheinfallfelsen",
+    "kind": "viewpoint"
+   },
+   {
+    "x": -100,
+    "y": -95,
+    "name": "Schloss Laufen",
+    "kind": "place"
+   },
+   {
+    "x": 106,
+    "y": 62,
+    "name": "Alte Mühle",
+    "kind": "place"
+   }
+  ]
+ },
+ "seasonLabel": "Season",
+ "seasons": [
+  {
+   "id": "summer",
+   "label": "Summer",
+   "note": {
+    "text": "In the summer, the average water flow is 600 m³/s.",
+    "source": "Wikipedia, Rhine Falls",
+    "url": "https://en.wikipedia.org/wiki/Rhine_Falls"
+   }
+  },
+  {
+   "id": "winter",
+   "label": "Winter",
+   "icon": "winter",
+   "cool": 0.6,
+   "note": {
+    "text": "In the winter months, the average water flow is 250 m³/s.",
+    "source": "Wikipedia, Rhine Falls",
+    "url": "https://en.wikipedia.org/wiki/Rhine_Falls"
+   },
+   "flow": 0.45
+  }
+ ],
+ "months": [
+  "winter",
+  "winter",
+  "winter",
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "summer",
+  "winter",
+  "winter"
+ ],
+ "cameras": {
+  "iso": {
+   "yaw": 135,
+   "pitch": 38,
+   "zoom": 0.75,
+   "x": 0,
+   "y": 0,
+   "z": 10
+  }
+ },
+ "views": [
+  {
+   "id": "cascade",
+   "label": "Across the falls",
+   "camera": {
+    "yaw": 143,
+    "pitch": 26,
+    "zoom": 1.75,
+    "x": 4,
+    "y": 12,
+    "z": 14
+   }
+  },
+  {
+   "id": "rock",
+   "label": "Middle rock",
+   "camera": {
+    "yaw": 140,
+    "pitch": 28,
+    "zoom": 4.25,
+    "x": 12,
+    "y": 31,
+    "z": 11
+   },
+   "season": "summer"
+  },
+  {
+   "id": "landing",
+   "label": "Summer boat landing",
+   "camera": {
+    "yaw": 156,
+    "pitch": 37,
+    "zoom": 9.8,
+    "x": 10.2,
+    "y": 40.5,
+    "z": 3.4
+   },
+   "season": "summer"
+  },
+  {
+   "id": "castle",
+   "label": "Schloss Laufen",
+   "camera": {
+    "yaw": 125,
+    "pitch": 37,
+    "zoom": 2.4,
+    "x": -94,
+    "y": -91,
+    "z": 57
+   }
+  },
+  {
+   "id": "boat",
+   "label": "Aboard the launch",
+   "camera": {
+    "x": 0,
+    "y": 0,
+    "z": 2,
+    "zoom": 15,
+    "yaw": 155,
+    "pitch": 55
+   },
+   "season": "summer"
+  },
+  {
+   "id": "mill",
+   "label": "Old mill",
+   "camera": {
+    "yaw": -120,
+    "pitch": 30,
+    "zoom": 3.15,
+    "x": 102,
+    "y": 56,
+    "z": 23
+   }
+  }
+ ],
+ "legend": [],
+ "notes": [
+  {
+   "title": "Getting to the middle rock",
+   "text": "Rhyfall Mändli’s yellow Line 1 leaves Schlössli Wörth. Visitors disembark at the middle rock and climb to the viewing platform. The summer scene illustrates a boat visit. The yellow launch and its long canopy are drawn from the operator’s photo. Deck fittings, seating and hull dimensions are illustrative.",
+   "links": [
+    {
+     "label": "Rock tour",
+     "url": "https://rhyfall-maendli.ch/en/boat-tours-experiences/rock-tour/"
+    }
+   ]
+  },
+  {
+   "title": "Scale of the stairs",
+   "text": "OpenStreetMap records 91 steps and a handrail on the mapped main flight. The tour operator describes more than 100 steps for the full ascent. The drawn width (1.14 m), tread spacing, visitors and boat movements are illustrative.",
+   "links": [
+    {
+     "label": "Mapped staircase",
+     "url": "https://www.openstreetmap.org/way/190380720"
+    }
+   ]
+  },
+  {
+   "title": "Drawing the buildings",
+   "text": "The castle bank uses swissBUILDINGS3D 2.0 (2020 tile) and the mill bank uses swissBUILDINGS3D 3.0 (2022 tile). Roof and wall geometry comes from those models. Colours, glazing, shutters and tiles are illustrative.",
+   "links": [
+    {
+     "label": "Schloss Laufen",
+     "url": "https://schlosslaufen.ch/de/ueber-uns/zuercher-kulturerbe"
+    },
+    {
+     "label": "swissBUILDINGS3D 2.0",
+     "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-2-0"
+    },
+    {
+     "label": "swissBUILDINGS3D 3.0",
+     "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0-beta"
+    }
+   ]
+  },
+  {
+   "title": "Castle façades",
+   "text": "Surveyed roofs and walls use swissBUILDINGS3D. The courtyard photographs guide the plaster, shutters and timber details. Individual windows, entrances and their dimensions are illustrative.",
+   "links": [
+    {
+     "label": "Swiss Federal Office of Culture · Schloss Laufen",
+     "url": "https://api.isos.bak.admin.ch/ob/5518/doc/ISOS_5518.pdf"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "label": "Elevation: swissALTI3D, © swisstopo",
+   "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d"
+  },
+  {
+   "label": "Buildings: swissBUILDINGS3D, © swisstopo",
+   "url": "https://www.swisstopo.admin.ch/en/landscape-models"
+  }
+ ],
+ "visitors": {
+  "rockTour": {
+   "stepsStart": [
+    10.9,
+    36.5
+   ],
+   "approach": [
+    [
+     -134,
+     97
+    ],
+    [
+     -102,
+     91
+    ],
+    [
+     -68,
+     78
+    ],
+    [
+     -37,
+     67
+    ],
+    [
+     -12,
+     58
+    ],
+    [
+     7,
+     50
+    ],
+    [
+     9.7,
+     43
+    ]
+   ],
+   "season": "summer"
+  }
+ },
+ "maxZoom": 24
+}

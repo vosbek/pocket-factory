@@ -1,0 +1,353 @@
+{
+ "name": "Guilin",
+ "title": "Yulong River · 遇龙河",
+ "region": "Guangxi · China",
+ "place": "Yangshuo Mountain Retreat · Guilin",
+ "timezone": "Asia/Shanghai",
+ "seasonLabel": "River light",
+ "terrain": {
+  "slab": 0.068,
+  "castShade": 0.68,
+  "banding": 0,
+  "streak": 0,
+  "facet": 0,
+  "facetVar": 0.018,
+  "bedAlpha": 0,
+  "crackAlpha": 0,
+  "sandInk": 0,
+  "blockInk": 0.31,
+  "blockVar": 0.13,
+  "blockHue": 0.12,
+  "stipple": 0.14,
+  "crease": 0.8,
+  "creaseAlpha": 0.21,
+  "edgeMetres": 1.3,
+  "edgePixels": 2.2,
+  "levels": [
+   0.42,
+   0.62,
+   0.82,
+   1,
+   1.14
+  ],
+  "cuts": [
+   0.29,
+   0.55,
+   0.79,
+   1.1
+  ],
+  "subdivide": 1,
+  "karst": true,
+  "steep": [
+   0.62,
+   1.46
+  ],
+  "rock": [
+   "#515f65",
+   "#848985",
+   "#bcb29a",
+   "#d9cbaa"
+  ],
+  "ground": [
+   "#90ac6d",
+   "#7da867",
+   "#578e67",
+   "#437b65"
+  ],
+  "ink": "#27534c",
+  "inkMix": 0.56,
+  "shoreReach": 1.8,
+  "shoreSlope": 0.65,
+  "deepAt": 16,
+  "pathWidth": 1.6,
+  "turf": true,
+  "waterSmooth": 0,
+  "foamReach": 5.5,
+  "fallsAt": 0.13,
+  "fallsDrop": 0.55,
+  "mistSpacing": 0,
+  "riparian": {
+   "colour": "#899952",
+   "reach": 8,
+   "mix": 0.48,
+   "bushes": false
+  },
+  "reflect": 0.84
+ },
+ "palette": {
+  "water": "#55b6a3",
+  "deep": "#2b877e",
+  "shallow": "#b5cf88",
+  "waterInk": "#486e64",
+  "grass": "#a7b86f",
+  "wood": "#598554",
+  "shadow": "#394f60",
+  "light": "#fff1cb",
+  "road": "#aaa68c",
+  "bed": "#adad79"
+ },
+ "plants": {
+  "wood": {
+   "form": "round",
+   "h": 8.2,
+   "r": 2.6,
+   "leaf": [
+    "#528052",
+    "#779848",
+    "#478462",
+    "#90a75b"
+   ]
+  },
+  "garden": {
+   "like": "wood",
+   "h": 1.45,
+   "r": 1.2,
+   "form": "round",
+   "leaf": [
+    "#7b9b43",
+    "#a5b955",
+    "#579546",
+    "#b0ba66"
+   ]
+  },
+  "bamboo": {
+   "like": "wood",
+   "form": "round",
+   "h": 8.8,
+   "r": 1.7,
+   "style": 4,
+   "bark": "#657a48",
+   "leaf": [
+    "#799c53",
+    "#a5b965",
+    "#6c9958",
+    "#87a757"
+   ]
+  },
+  "grove": {
+   "like": "wood",
+   "style": 1,
+   "h": 10.0,
+   "r": 3.7,
+   "leaf": [
+    "#327668",
+    "#4a8967",
+    "#74a566",
+    "#609756"
+   ]
+  },
+  "young": {
+   "like": "wood",
+   "style": 4,
+   "h": 7.4,
+   "r": 2.25,
+   "leaf": [
+    "#91ad58",
+    "#71a15f",
+    "#aac36e",
+    "#598e6d"
+   ]
+  },
+  "blossom": {
+   "like": "wood",
+   "style": 2,
+   "h": 6.6,
+   "r": 2.5,
+   "leaf": [
+    "#c88785",
+    "#dba5a0",
+    "#c58887",
+    "#e2b899"
+   ]
+  }
+ },
+ "buildingColour": "#e8d4af",
+ "roofColour": "#756e67",
+ "seasons": [
+  {
+   "id": "clear",
+   "label": "Daylight",
+   "note": {
+    "text": "The retreat’s garden overlooks the Yulong River.",
+    "source": "Yangshuo Mountain Retreat",
+    "url": "https://www.yangshuomountainretreat.com/gallery.html"
+   },
+   "icon": "summer",
+   "warm": 0.15
+  },
+  {
+   "id": "mist",
+   "label": "Misty morning",
+   "note": {
+    "text": "The retreat’s gallery includes a morning view from the river garden.",
+    "source": "Yangshuo Mountain Retreat",
+    "url": "https://www.yangshuomountainretreat.com/gallery.html"
+   },
+   "icon": "spring",
+   "wet": true,
+   "cool": 0.19,
+   "water": "#749589",
+   "wx": "mist"
+  }
+ ],
+ "months": [
+  "clear",
+  "clear",
+  "mist",
+  "mist",
+  "mist",
+  "mist",
+  "mist",
+  "mist",
+  "clear",
+  "clear",
+  "clear",
+  "clear"
+ ],
+ "labels": {
+  "kinds": [
+   "hut"
+  ]
+ },
+ "cameras": {
+  "iso": {
+   "x": -5,
+   "y": -3,
+   "z": 8,
+   "yaw": -145,
+   "pitch": 28,
+   "zoom": 1.32
+  },
+  "bird": {
+   "x": 0,
+   "y": 0,
+   "z": 9,
+   "yaw": -112,
+   "pitch": 70,
+   "zoom": 0.99
+  }
+ },
+ "views": [
+  {
+   "id": "bend",
+   "label": "River bend",
+   "camera": {
+    "x": 0,
+    "y": -9,
+    "z": 6,
+    "yaw": -147,
+    "pitch": 24,
+    "zoom": 2.13
+   }
+  },
+  {
+   "id": "garden",
+   "label": "Riverside garden",
+   "camera": {
+    "x": -14,
+    "y": 32,
+    "z": 10,
+    "yaw": -102,
+    "pitch": 22,
+    "zoom": 4.6
+   }
+  },
+  {
+   "id": "weir",
+   "label": "Over the weir",
+   "camera": {
+    "x": 1,
+    "y": -38,
+    "z": 2,
+    "yaw": -55,
+    "pitch": 32,
+    "zoom": 4.5
+   }
+  },
+  {
+   "id": "boat",
+   "label": "Bamboo raft",
+   "camera": {
+    "x": -14,
+    "y": -28,
+    "z": 2,
+    "yaw": -87,
+    "pitch": 34,
+    "zoom": 11
+   }
+  }
+ ],
+ "legend": [
+  {
+   "name": "Curved weir",
+   "source": "OpenStreetMap",
+   "icon": "water",
+   "camera": {
+    "x": 1,
+    "y": -38,
+    "z": 2,
+    "yaw": -55,
+    "pitch": 32,
+    "zoom": 4.5
+   }
+  },
+  {
+   "name": "Yangshuo Mountain Retreat",
+   "source": "OpenStreetMap",
+   "icon": "building",
+   "camera": {
+    "x": -14,
+    "y": 32,
+    "z": 10,
+    "yaw": -102,
+    "pitch": 22,
+    "zoom": 4.6
+   }
+  }
+ ],
+ "notes": [
+  {
+   "title": "The river bend",
+   "text": "The river outline, weir, retreat site and major hotel footprints follow OpenStreetMap. The square is 250 metres on each side.",
+   "links": [
+    {
+     "label": "Mapped weir",
+     "url": "https://www.openstreetmap.org/way/314731931"
+    },
+    {
+     "label": "Retreat site",
+     "url": "https://www.openstreetmap.org/way/314734731"
+    }
+   ]
+  },
+  {
+   "title": "Inside the drawing",
+   "text": "Roof details, garden seating, vegetation, river levels, raft trips and visitors are illustrative reconstructions from the reference and the retreat’s gallery. Shore plants, rock strata and the exposed riverbed in the cutaway are illustrative.",
+   "links": [
+    {
+     "label": "Retreat gallery",
+     "url": "https://www.yangshuomountainretreat.com/gallery.html"
+    }
+   ]
+  },
+  {
+   "title": "Elevation credits",
+   "text": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+   "links": [
+    {
+     "label": "Copernicus DEM",
+     "url": "https://registry.opendata.aws/copernicus-dem/"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "label": "Copernicus DEM GLO-30",
+   "url": "https://registry.opendata.aws/copernicus-dem/"
+  }
+ ],
+ "maxZoom": 22,
+ "life": "yulong",
+ "visitors": {}
+}

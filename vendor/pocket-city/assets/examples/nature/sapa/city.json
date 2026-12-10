@@ -1,0 +1,201 @@
+{
+ "name": "Sa Pa",
+ "title": "Lao Chải rice terraces · Mường Hoa Valley",
+ "place": "Lao Chải · Sa Pa",
+ "region": "Lào Cai · Vietnam",
+ "timezone": "Asia/Ho_Chi_Minh",
+ "life": "rice",
+ "seasonLabel": "Rice season",
+ "terrain": {
+  "slab": 0.054,
+  "castShade": 0.64,
+  "banding": 0,
+  "facet": 0,
+  "facetVar": 0.01,
+  "blockInk": 0.1,
+  "sandInk": 0,
+  "stipple": 0.15,
+  "steep": [
+   1.2,
+   1.75
+  ],
+  "rock": [
+   "#757f74",
+   "#99977a",
+   "#beb086",
+   "#d5bd8e"
+  ],
+  "ground": [
+   "#a5ad62",
+   "#bcaf6e",
+   "#abc064",
+   "#c7c675"
+  ],
+  "pathWidth": 1.65,
+  "turf": true,
+  "ink": "#586548",
+  "inkMix": 0.4,
+  "edgeMetres": 1.25,
+  "edgePixels": 1.8,
+  "creaseAlpha": 0.13
+ },
+ "palette": {
+  "wood": "#387448",
+  "grass": "#a3b65e",
+  "snow": "#e4eee9",
+  "light": "#fff3c9",
+  "shadow": "#46556a",
+  "road": "#bdb7a6"
+ },
+ "plants": {
+  "wood": {
+   "form": "round",
+   "h": 8,
+   "r": 3,
+   "leaf": [
+    "#30794e",
+    "#4a8b51",
+    "#678f3c",
+    "#287860"
+   ]
+  },
+  "margin": {
+   "like": "wood",
+   "h": 5.8,
+   "r": 2.5,
+   "style": 2,
+   "leaf": [
+    "#80a147",
+    "#a1b851",
+    "#5f9a44"
+   ]
+  }
+ },
+ "seasons": [
+  {
+   "id": "gold",
+   "label": "Golden harvest",
+   "icon": "autumn",
+   "note": {
+    "text": "In early autumn the terraces around Lao Chải turn gold as the rice ripens.",
+    "source": "Vietnam Tourism",
+    "url": "https://vietnam.travel/things-to-do/enjoy-early-autumn-northern-vietnam/"
+   }
+  },
+  {
+   "id": "water",
+   "label": "Watering season",
+   "icon": "spring",
+   "note": {
+    "text": "During watering season, the flooded terraces reflect the sky between their earthen banks.",
+    "source": "Vietnam Tourism",
+    "url": "https://vietnam.travel/place-to-go/northern-midlands-mountains/lao-cai/"
+   }
+  },
+  {
+   "id": "green",
+   "label": "Green rice",
+   "icon": "summer",
+   "note": {
+    "text": "As the rice grows, the planted terraces turn green across the hillside.",
+    "source": "Vietnam Tourism",
+    "url": "https://vietnam.travel/place-to-go/northern-midlands-mountains/lao-cai/"
+   }
+  }
+ ],
+ "visitors": {},
+ "labels": {
+  "kinds": []
+ },
+ "cameras": {
+  "iso": {
+   "x": -3,
+   "y": 8,
+   "z": 16.6,
+   "yaw": -69,
+   "pitch": 32,
+   "zoom": 0.99
+  },
+  "bird": {
+   "x": 0,
+   "y": 0,
+   "z": 14.7,
+   "yaw": -87,
+   "pitch": 65,
+   "zoom": 1.1
+  }
+ },
+ "views": [
+  {
+   "id": "banks",
+   "label": "Across the terraces",
+   "camera": {
+    "x": -6,
+    "y": 13,
+    "z": 16.7,
+    "yaw": -62,
+    "pitch": 24,
+    "zoom": 2.3
+   }
+  },
+  {
+   "id": "workers",
+   "label": "In the paddies",
+   "camera": {
+    "x": 14,
+    "y": 19,
+    "z": 19,
+    "yaw": -68,
+    "pitch": 25,
+    "zoom": 8
+   }
+  },
+  {
+   "id": "houses",
+   "label": "Farm lane",
+   "camera": {
+    "x": 27,
+    "y": 78,
+    "z": 31.1,
+    "yaw": -104,
+    "pitch": 26,
+    "zoom": 6.3
+   }
+  }
+ ],
+ "legend": [
+  {
+   "name": "Lao Chải terraces",
+   "source": "Mường Hoa Valley",
+   "icon": "trees",
+   "camera": {
+    "x": -3,
+    "y": 8,
+    "z": 16.6,
+    "yaw": -69,
+    "pitch": 32,
+    "zoom": 1.47
+   }
+  }
+ ],
+ "notes": [
+  {
+   "title": "Working terraces",
+   "text": "Narrow earthen bunds hold water on each level. This small hillside illustrates three stages of the same rice crop.",
+   "links": [
+    {
+     "label": "Lào Cai",
+     "url": "https://vietnam.travel/place-to-go/northern-midlands-mountains/lao-cai/"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "label": "Elevation · AWS Open Data",
+   "url": "https://registry.opendata.aws/terrain-tiles/"
+  }
+ ],
+ "maxZoom": 23,
+ "defaultSeason": "gold"
+}

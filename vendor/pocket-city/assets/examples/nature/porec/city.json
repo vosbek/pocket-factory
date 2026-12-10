@@ -1,0 +1,380 @@
+{
+ "name": "Poreč",
+ "title": "Poreč · Adriatic harbour",
+ "region": "Istria · Croatia",
+ "place": "Old town · Sveti Nikola",
+ "timezone": "Europe/Zagreb",
+ "life": "porec",
+ "seasonLabel": "Harbour light",
+ "palette": {
+  "water": "#159dba",
+  "shallow": "#9ce2ca",
+  "deep": "#105b86",
+  "foam": "#effaef",
+  "path": "#e4d7bc",
+  "road": "#d1c7b5",
+  "shadow": "#384e59",
+  "light": "#fff5d9",
+  "scrub": "#839e68"
+ },
+ "terrain": {
+  "adriatic": true,
+  "slab": 0.072,
+  "reflect": 0.6,
+  "ground": [
+   "#b4ad88",
+   "#cad0a4",
+   "#d0bd9a",
+   "#d9cbaa"
+  ],
+  "rock": [
+   "#8f8472",
+   "#b6ab92",
+   "#d6c9ab",
+   "#e0d8be"
+  ],
+  "facet": 0,
+  "bedAlpha": 0.04,
+  "deepAt": 19,
+  "stipple": 0.13,
+  "pathWidth": 1.8,
+  "treeColours": [
+   "#387850",
+   "#4f944d",
+   "#89af52",
+   "#31765e",
+   "#659946",
+   "#3e8652"
+  ]
+ },
+ "plants": {
+  "conifer": {
+   "cols": [
+    "#286b50",
+    "#327f57",
+    "#437949"
+   ]
+  }
+ },
+ "labels": {
+  "kinds": [],
+  "named": false,
+  "extra": []
+ },
+ "cameras": {
+  "iso": {
+   "x": 120,
+   "y": 88,
+   "z": 7,
+   "yaw": 71,
+   "pitch": 32,
+   "zoom": 0.315
+  },
+  "bird": {
+   "x": 0,
+   "y": 0,
+   "z": 5,
+   "yaw": 79,
+   "pitch": 64,
+   "zoom": 0.23
+  },
+  "rimReveal": {
+   "x": 112,
+   "y": 72,
+   "z": 6,
+   "yaw": 82,
+   "pitch": 33,
+   "zoom": 0.347
+  }
+ },
+ "views": [
+  {
+   "id": "channel",
+   "label": "Harbour channel",
+   "camera": {
+    "x": 120,
+    "y": 88,
+    "z": 7,
+    "yaw": 71,
+    "pitch": 32,
+    "zoom": 0.315
+   }
+  },
+  {
+   "id": "quay",
+   "label": "Old town quay",
+   "camera": {
+    "x": 327,
+    "y": 215,
+    "z": 6,
+    "yaw": 119,
+    "pitch": 35,
+    "zoom": 0.82
+   }
+  },
+  {
+   "id": "island",
+   "label": "Island shallows",
+   "camera": {
+    "x": -213,
+    "y": -58,
+    "z": 4,
+    "yaw": 47,
+    "pitch": 43,
+    "zoom": 0.85
+   }
+  },
+  {
+   "id": "cutaway",
+   "label": "Water cutaway",
+   "camera": {
+    "x": -86,
+    "y": 495,
+    "z": -6,
+    "yaw": 80,
+    "pitch": 26,
+    "zoom": 0.89
+   }
+  },
+  {
+   "id": "boat",
+   "label": "Under sail",
+   "camera": {
+    "x": 40,
+    "y": 50,
+    "z": 4,
+    "yaw": 75,
+    "pitch": 32,
+    "zoom": 2.7
+   }
+  }
+ ],
+ "legend": [
+  {
+   "name": "Euphrasian Basilica",
+   "source": "OpenStreetMap",
+   "icon": "pin",
+   "camera": {
+    "x": 416,
+    "y": 305,
+    "z": 14,
+    "yaw": 104,
+    "pitch": 33,
+    "zoom": 2.15
+   }
+  }
+ ],
+ "notes": [
+  {
+   "title": "The harbour in miniature",
+   "text": "The shore, piers and building footprints follow OpenStreetMap. Roofs, boat traffic and the underwater shelf are illustrated.",
+   "links": [
+    {
+     "label": "Euphrasian Basilica",
+     "url": "https://www.myporec.com/en/discover-porec/do-not-miss/56"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "label": "Terrarium elevation tiles",
+   "url": "https://registry.opendata.aws/terrain-tiles/"
+  }
+ ],
+ "maxZoom": 35,
+ "defaultSeason": "day",
+ "seasons": [
+  {
+   "id": "day",
+   "label": "Daylight",
+   "icon": "summer",
+   "note": {
+    "text": "The Euphrasian Basilica stands in the historic centre of Poreč.",
+    "source": "Poreč Tourist Board",
+    "url": "https://www.myporec.com/en/discover-porec/do-not-miss/56"
+   }
+  },
+  {
+   "id": "sunset",
+   "label": "Evening light",
+   "icon": "summer",
+   "warm": 0.87,
+   "note": {
+    "text": "The basilica complex was inscribed on the UNESCO World Heritage List in 1997.",
+    "source": "Poreč Tourist Board",
+    "url": "https://www.myporec.com/en/discover-porec/do-not-miss/56"
+   }
+  }
+ ],
+ "months": [
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day",
+  "day"
+ ],
+ "visitors": {
+  "sea": [
+   {
+    "kind": "yacht",
+    "path": [
+     [
+      -90,
+      542
+     ],
+     [
+      -92,
+      292
+     ],
+     [
+      -36,
+      114
+     ],
+     [
+      23,
+      19
+     ],
+     [
+      85,
+      -132
+     ],
+     [
+      190,
+      -245
+     ],
+     [
+      357,
+      -340
+     ],
+     [
+      379,
+      -455
+     ],
+     [
+      401,
+      -542
+     ]
+    ],
+    "count": 3,
+    "speed": 3,
+    "spread": 13,
+    "crew": 4
+   },
+   {
+    "kind": "yacht",
+    "path": [
+     [
+      360,
+      -542
+     ],
+     [
+      343,
+      -447
+     ],
+     [
+      326,
+      -360
+     ],
+     [
+      238,
+      -248
+     ],
+     [
+      155,
+      -144
+     ],
+     [
+      83,
+      10
+     ],
+     [
+      21,
+      184
+     ],
+     [
+      -16,
+      380
+     ],
+     [
+      -10,
+      542
+     ]
+    ],
+    "count": 2,
+    "speed": 2.7,
+    "spread": 12,
+    "crew": 3
+   },
+   {
+    "kind": "caique",
+    "path": [
+     [
+      207,
+      542
+     ],
+     [
+      146,
+      445
+     ],
+     [
+      62,
+      335
+     ],
+     [
+      10,
+      225
+     ],
+     [
+      27,
+      135
+     ],
+     [
+      120,
+      46
+     ],
+     [
+      274,
+      19
+     ],
+     [
+      359,
+      -58
+     ],
+     [
+      357,
+      -145
+     ],
+     [
+      321,
+      -252
+     ],
+     [
+      369,
+      -382
+     ],
+     [
+      382,
+      -542
+     ]
+    ],
+    "count": 3,
+    "speed": 2.0,
+    "spread": 3,
+    "crew": 1,
+    "colours": [
+     "#386c9b",
+     "#487a68",
+     "#bb4f36"
+    ]
+   }
+  ]
+ }
+}

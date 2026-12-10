@@ -1,0 +1,396 @@
+{
+ "name": "Watarase",
+ "title": "Second Gōdo Tunnel · 第2神土トンネル",
+ "place": "Gōdo · Watarase Keikoku Railway",
+ "region": "Gunma · Japan",
+ "timezone": "Asia/Tokyo",
+ "life": "railway",
+ "seasonLabel": "Railway season",
+ "terrain": {
+  "slab": 0.06,
+  "castShade": 0.64,
+  "banding": 0,
+  "facet": 0,
+  "facetVar": 0.01,
+  "blockInk": 0.1,
+  "sandInk": 0,
+  "stipple": 0.15,
+  "steep": [
+   0.64,
+   1.35
+  ],
+  "rock": [
+   "#686d6d",
+   "#847f75",
+   "#aca18a",
+   "#c2ad88"
+  ],
+  "ground": [
+   "#9c9c60",
+   "#879757",
+   "#869555",
+   "#969255"
+  ],
+  "pathWidth": 1.35,
+  "turf": true,
+  "ink": "#586548",
+  "inkMix": 0.4,
+  "edgeMetres": 1.25,
+  "edgePixels": 1.8,
+  "creaseAlpha": 0.13,
+  "deepAt": 9,
+  "reflect": 0.67,
+  "shoreReach": 3.8,
+  "shoreSlope": 0.42,
+  "bedAlpha": 0.06,
+  "crackAlpha": 0.19,
+  "levels": [
+   0.71,
+   0.82,
+   0.9,
+   1,
+   1.05
+  ],
+  "streak": 0.025
+ },
+ "palette": {
+  "wood": "#647a48",
+  "grass": "#a3b65e",
+  "snow": "#e4eee9",
+  "light": "#fff3c9",
+  "shadow": "#46556a",
+  "road": "#bdb7a6",
+  "water": "#448f85",
+  "deep": "#216567",
+  "shallow": "#96bd8f",
+  "bed": "#adac86",
+  "waterInk": "#337776"
+ },
+ "plants": {
+  "scarlet": {
+   "like": "wood",
+   "form": "round",
+   "h": 7.8,
+   "r": 3.5,
+   "leaf": [
+    "#d64d36",
+    "#e46b39",
+    "#cf5531",
+    "#e9853c"
+   ],
+   "style": 3,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#729746",
+    "#abc96a",
+    "#82a559",
+    "#557e52"
+   ]
+  },
+  "copper": {
+   "like": "wood",
+   "form": "round",
+   "h": 7.8,
+   "r": 3.5,
+   "leaf": [
+    "#d59648",
+    "#a6643e",
+    "#c17b43",
+    "#975b48"
+   ],
+   "style": 2,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#729746",
+    "#abc96a",
+    "#82a559",
+    "#557e52"
+   ]
+  },
+  "gold": {
+   "like": "wood",
+   "form": "round",
+   "h": 7.8,
+   "r": 3.5,
+   "leaf": [
+    "#deae34",
+    "#f7c958",
+    "#e4b949",
+    "#eaa037"
+   ],
+   "style": 3,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#729746",
+    "#abc96a",
+    "#82a559",
+    "#557e52"
+   ]
+  },
+  "wood": {
+   "like": "wood",
+   "form": "round",
+   "h": 9.4,
+   "r": 3.5,
+   "leaf": [
+    "#365d49",
+    "#537346",
+    "#49694b",
+    "#7a8946"
+   ],
+   "style": 3,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#456f57",
+    "#537b53",
+    "#477253",
+    "#648456"
+   ]
+  },
+  "undergrowth": {
+   "like": "wood",
+   "form": "round",
+   "h": 2.65,
+   "r": 1.25,
+   "style": 3,
+   "leaf": [
+    "#536d41",
+    "#839149",
+    "#ac8944",
+    "#667c40"
+   ],
+   "bark": "#705f4c",
+   "springLeaf": [
+    "#879b50",
+    "#739651",
+    "#90ac61",
+    "#698853"
+   ]
+  },
+  "thicket": {
+   "like": "wood",
+   "form": "round",
+   "style": 2,
+   "h": 3.7,
+   "r": 1.9,
+   "leaf": [
+    "#bd5439",
+    "#c4723e",
+    "#9f9849",
+    "#b5a948",
+    "#d5953c"
+   ],
+   "bark": "#6c513f",
+   "springLeaf": [
+    "#879b50",
+    "#739651",
+    "#90ac61",
+    "#698853"
+   ]
+  },
+  "scarletBloom": {
+   "like": "wood",
+   "form": "round",
+   "h": 7.8,
+   "r": 3.5,
+   "leaf": [
+    "#d64d36",
+    "#e46b39",
+    "#cf5531",
+    "#e9853c"
+   ],
+   "style": 3,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#ef8ab1",
+    "#ffe2dd",
+    "#e862a1",
+    "#eab5c3",
+    "#fbb4ca",
+    "#dd6695"
+   ],
+   "flowering": true
+  },
+  "copperBloom": {
+   "like": "wood",
+   "form": "round",
+   "h": 7.8,
+   "r": 3.5,
+   "leaf": [
+    "#d59648",
+    "#a6643e",
+    "#c17b43",
+    "#975b48"
+   ],
+   "style": 2,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#ef8ab1",
+    "#ffe2dd",
+    "#e862a1",
+    "#eab5c3",
+    "#fbb4ca",
+    "#dd6695"
+   ],
+   "flowering": true
+  },
+  "goldBloom": {
+   "like": "wood",
+   "form": "round",
+   "h": 7.8,
+   "r": 3.5,
+   "leaf": [
+    "#deae34",
+    "#f7c958",
+    "#e4b949",
+    "#eaa037"
+   ],
+   "style": 3,
+   "bark": "#715f55",
+   "springLeaf": [
+    "#ef8ab1",
+    "#ffe2dd",
+    "#e862a1",
+    "#eab5c3",
+    "#fbb4ca",
+    "#dd6695"
+   ],
+   "flowering": true
+  }
+ },
+ "seasons": [
+  {
+   "id": "autumn",
+   "label": "Autumn colour",
+   "icon": "autumn",
+   "note": {
+    "text": "Autumn foliage follows the railway through the Watarase valley.",
+    "source": "Watarase Keikoku Railway",
+    "url": "https://www.watetsu.com/sightseeing/autumn.php"
+   }
+  },
+  {
+   "id": "sakura",
+   "label": "Sakura & peach blossom",
+   "icon": "spring",
+   "blossoms": true,
+   "note": {
+    "text": "At Gōdo Station, cherry trees and flowering peaches form a canopy over passing trains. This tunnel view borrows its spring planting from the station.",
+    "source": "Gunma Tourism",
+    "url": "https://www.visit-gunma.jp/en/spots/godo-station-hanamomo-peach-blossom-festival/"
+   }
+  }
+ ],
+ "months": [
+  "autumn",
+  "autumn",
+  "sakura",
+  "sakura",
+  "sakura",
+  "autumn",
+  "autumn",
+  "autumn",
+  "autumn",
+  "autumn",
+  "autumn",
+  "autumn"
+ ],
+ "visitors": {},
+ "labels": {
+  "kinds": []
+ },
+ "cameras": {
+  "iso": {
+   "x": -3,
+   "y": 9,
+   "z": 17,
+   "yaw": -109,
+   "pitch": 31,
+   "zoom": 1.42
+  },
+  "bird": {
+   "x": 0,
+   "y": 0,
+   "z": 20,
+   "yaw": -94,
+   "pitch": 64,
+   "zoom": 1.0
+  }
+ },
+ "views": [
+  {
+   "id": "riverbank",
+   "label": "Across the river",
+   "camera": {
+    "x": -3,
+    "y": 9,
+    "z": 17,
+    "yaw": -109,
+    "pitch": 31,
+    "zoom": 1.32
+   }
+  },
+  {
+   "id": "bridge",
+   "label": "Girder bridge",
+   "camera": {
+    "x": -3,
+    "y": 9,
+    "z": 14.6,
+    "yaw": -100,
+    "pitch": 31,
+    "zoom": 5.5
+   }
+  },
+  {
+   "id": "portal",
+   "label": "Tunnel mouth",
+   "camera": {
+    "x": 16,
+    "y": 12,
+    "z": 15.8,
+    "yaw": -124,
+    "pitch": 37,
+    "zoom": 5.0
+   }
+  }
+ ],
+ "legend": [
+  {
+   "name": "Second Gōdo Tunnel",
+   "source": "Midori City",
+   "icon": "pin",
+   "camera": {
+    "x": 16,
+    "y": 12,
+    "z": 15.8,
+    "yaw": -124,
+    "pitch": 37,
+    "zoom": 5.0
+   }
+  }
+ ],
+ "notes": [
+  {
+   "title": "The western approach",
+   "text": "The city locates the Second Gōdo Tunnel here. Its original brick bore gained a rockfall shelter on the Kiryū side in 1958. The scene interprets the bridge, rolling stock and trees from references.",
+   "links": [
+    {
+     "label": "Tunnel record",
+     "url": "https://www.city.midori.gunma.jp/kosodate/1001647/1001800/1002430/1002483.html"
+    },
+    {
+     "label": "Trolley Wasshi",
+     "url": "https://www.watetsu.com/train/torowasshi.php"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "label": "GSI · DEM5A",
+   "url": "https://maps.gsi.go.jp/development/ichiran.html"
+  }
+ ],
+ "maxZoom": 57.5
+}
