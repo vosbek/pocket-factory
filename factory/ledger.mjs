@@ -25,9 +25,14 @@ export const worstCase = (model, maxIn, maxOut, searches = 0) => {
   return (maxIn * p.in + maxOut * p.out) / 1e6 + searches * SEARCH_USD;
 };
 
-export function openLedger(file, { totalCapUsd, runCapUsd }) {
+export function openLedger(file, { totalCapUsd, runCapUsd, marginUsd = 0 }) {
   let s = { spent: 0, byRun: {}, open: {}, calls: [] };
-  try { s = { ...s, ...JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch { /* a new ledger */ }
+  // A missing ledger is a new one. An unreadable one stops everything: starting again from $0 would hand out a
+  // fresh budget and erase the evidence.
+  if (fs.existsSync(file)) {
+    try { s = { ...s, ...JSON.parse(fs.readFileSync(file, 'utf8')) }; }
+    catch (e) { throw new Error(`The budget ledger at ${file} cannot be read (${e.message}). Fix or restore it; the factory will not start without it.`); }
+  }
   // Recover: reservations left open by a crash are spent.
   for (const [id, r] of Object.entries(s.open)) {
     s.spent += r.usd; s.byRun[r.run] = (s.byRun[r.run] || 0) + r.usd;
@@ -46,7 +51,8 @@ export function openLedger(file, { totalCapUsd, runCapUsd }) {
   return {
     // Reserve (Factory.tla)
     reserve(run, usd) {
-      if (s.spent + reserved() + usd > totalCapUsd + 1e-9)
+      // the margin covers a call that cost more than its worst case
+      if (s.spent + reserved() + usd > totalCapUsd - marginUsd + 1e-9)
         return { ok: false, reason: `The site's budget of $${totalCapUsd} is nearly used up, so this step ran without the model.` };
       if (runUse(run) + usd > runCapUsd + 1e-9)
         return { ok: false, reason: `This drawing reached its own limit of $${runCapUsd}, so this step ran without the model.` };

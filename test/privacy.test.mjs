@@ -55,3 +55,25 @@ test('the final scan finds a secret in any case and spacing, and ignores tiny on
   assert.deepEqual(findLeaks(html, ['42 Elm Street', 'Ohio', 'ab']), ['42 Elm Street']);
   assert.deepEqual(findLeaks('<p>nothing here</p>', ['42 Elm Street']), []);
 });
+
+import { homeSecrets, stripMarkup } from '../factory/privacy.mjs';
+
+test('in area mode every name and ref anywhere in the scene goes, bus stops and memorials included', () => {
+  const scene = { meta: {}, buildings: [], routes: [], centerlines: [], pois: [],
+    furniture: [{ k: 'bus_stop', name: 'Example St & Oak Ave', ref: '1234' }, { k: 'memorial', name: 'Smith Memorial' }] };
+  const out = scrubScene(scene, { label: 'Near Springfield, Ohio', area: true });
+  assert.doesNotMatch(JSON.stringify(out), /Example|Oak|1234|Smith/);
+});
+
+test('the secrets of a home include the usual abbreviations of its street', () => {
+  const s = homeSecrets('42 Example Street, Springfield', { lat: '40.1', lon: '-83.2', address: { house_number: '42', road: 'Example Street', suburb: 'Westgate' } });
+  for (const want of ['Example Street', 'Example St', '42 Example St', 'Westgate', '40.1000']) assert.ok(s.includes(want), want);
+  assert.deepEqual(findLeaks('<p>Example St and Oak</p>', s), ['Example St']);
+});
+
+test('markup characters are taken out of every string that goes into a drawing', () => {
+  const evil = { meta: { place: 'Park</SCRIPT><img src=x onerror=alert(1)>' }, list: [{ n: 'a<b>' }], k: 3 };
+  const out = stripMarkup(evil);
+  assert.doesNotMatch(JSON.stringify(out), /[<>]/);
+  assert.equal(out.k, 3);
+});

@@ -46,11 +46,38 @@ export function scrubScene(scene, { label, area }) {
   const out = structuredClone(scene);
   out.meta = { ...out.meta, place: label };
   if (!area) return out;
-  for (const b of out.buildings || []) b.n = '';
-  for (const r of out.routes || []) r.name = '';
-  for (const c of out.centerlines || []) c.name = '';
+  // every name-like field anywhere in the scene: buildings, streets, shops, bus stops, memorials, whatever the kit adds
+  const NAMES = new Set(['n', 'name', 'en', 'ref', 'label', 'title', 'brand', 'operator']);
+  const walk = v => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') for (const k of Object.keys(v)) { if (NAMES.has(k) && typeof v[k] === 'string') v[k] = ''; else walk(v[k]); }
+  };
+  const meta = out.meta; delete out.meta;
+  walk(out);
+  out.meta = meta;
   out.pois = [];
   return out;
+}
+
+// Markup characters out of every string headed for a drawing. Names come from OpenStreetMap, which anyone can edit,
+// and the kit puts them inside a script block.
+export function stripMarkup(v) {
+  if (typeof v === 'string') return v.replace(/[<>]/g, '');
+  if (Array.isArray(v)) return v.map(stripMarkup);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, stripMarkup(x)]));
+  return v;
+}
+
+const ABBR = [[/\bstreet\b/i, 'St'], [/\bavenue\b/i, 'Ave'], [/\broad\b/i, 'Rd'], [/\bdrive\b/i, 'Dr'], [/\blane\b/i, 'Ln'],
+  [/\bcourt\b/i, 'Ct'], [/\bboulevard\b/i, 'Blvd'], [/\bplace\b/i, 'Pl'], [/\bterrace\b/i, 'Ter'], [/\bcircle\b/i, 'Cir'],
+  [/\bstraße\b/i, 'Str'], [/strasse\b/i, 'str']];
+
+// Everything that could point at a home: kept in memory for the final scan, never written down.
+export function homeSecrets(text, place) {
+  const a = place?.address || {};
+  const roads = a.road ? [a.road, ...ABBR.filter(([re]) => re.test(a.road)).map(([re, s]) => a.road.replace(re, s))] : [];
+  return [...new Set([text, ...roads, ...roads.map(r => [a.house_number, r].filter(Boolean).join(' ')),
+    a.neighbourhood, a.quarter, a.suburb, (+place.lat).toFixed(4), (+place.lon).toFixed(4)].filter(Boolean))];
 }
 
 const squash = s => String(s).toLowerCase().replace(/[\s,.\-_/]+/g, ' ').trim();

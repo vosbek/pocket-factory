@@ -103,3 +103,14 @@ test('the picture check uses Haiku, sends the picture, and turns its notes into 
   assert.deepEqual(r.fixes, [{ knob: 'wall', value: '#a8573f' }]);
   assert.equal(r.issues.length, 2, 'the script one is dropped');
 });
+
+import { CLIENT_OPTIONS, RESEARCH_WORST_USD } from '../factory/judgment.mjs';
+
+test('the real client never retries on its own: a retried call could be billed and never settled', () => {
+  assert.equal(CLIENT_OPTIONS.maxRetries, 0);
+});
+
+test('research reserves for many rounds of search results, and still fits in one drawing\'s limit', () => {
+  assert.ok(RESEARCH_WORST_USD >= 0.6, 'web search results are re-read on every round');
+  assert.ok(RESEARCH_WORST_USD < 0.75);
+});

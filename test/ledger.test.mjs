@@ -52,3 +52,16 @@ test('an unknown model is refused rather than priced at zero', () => {
 test('the worst case is what the call could cost at most', () => {
   assert.equal(worstCase('claude-sonnet-5-5', 60_000, 3_000, 3).toFixed(2), (0.12 + 0.03 + 0.03).toFixed(2));
 });
+
+test('an unreadable ledger stops the factory instead of starting again from $0', () => {
+  const f = tmp();
+  fs.writeFileSync(f, '{"spent": 99.5, broken');
+  assert.throws(() => openLedger(f, { totalCapUsd: 100, runCapUsd: 1 }), /ledger/i);
+  assert.equal(fs.readFileSync(f, 'utf8'), '{"spent": 99.5, broken', 'the evidence is left as it was');
+});
+
+test('a safety margin is kept below the cap for a call that costs more than its worst case', () => {
+  const L = openLedger(tmp(), { totalCapUsd: 10, runCapUsd: 10, marginUsd: 1 });
+  assert.equal(L.reserve('a', 9.5).ok, false);
+  assert.equal(L.reserve('a', 9).ok, true);
+});

@@ -110,3 +110,32 @@ test('a busy map service is tried once more, and then named plainly if it is sti
   assert.equal(store.get(b).status, 'failed');
   assert.match(store.get(b).reason, /map service.*busy/);
 });
+
+import { plotIssues } from '../factory/pipeline.mjs';
+
+test('a place name carrying markup cannot put a tag into the drawing', { timeout: 180_000 }, async () => {
+  const evil = JSON.parse(fs.readFileSync(path.join(FIX, 'goodale', 'geocode.json'), 'utf8'))[0];
+  evil.name = 'Park</SCRIPT><img src=x onerror=document.title=1337>';
+  const { store, deps } = setup('goodale', fakeGeocode(evil));
+  const id = store.create().id;
+  await runPipeline({ id, text: 'Goodale Park, Columbus' }, deps);
+  assert.equal(store.get(id).status, 'done');
+  const html = fs.readFileSync(store.drawingPath(id), 'utf8');
+  assert.ok(!html.includes('<img src=x') && !html.includes('Park</SCRIPT'), 'the injected tag is not in the drawing');
+  assert.doesNotMatch(JSON.stringify(store.get(id)), /[<>]/);
+});
+
+test('near a home, a landmark cut by the edge is mentioned without its name', () => {
+  const plot = { famous_cut: ['St Mary Church'], famous_inside: [], moved_m: 0 };
+  assert.doesNotMatch(JSON.stringify(plotIssues(plot, true)), /Mary/);
+  assert.match(JSON.stringify(plotIssues(plot, false)), /St Mary Church/);
+});
+
+test('a withheld run leaves no picture behind either', { timeout: 180_000 }, async () => {
+  const leaky = { research: async ctx => ({ usd: 0, issues: [], look: { ...OFF_LOOK(ctx), notes: [{ title: 'Oops', text: 'By 42 Example Street.', url: 'https://www.openstreetmap.org/copyright' }] } }),
+    checkPicture: async () => ({ usd: 0, fixes: [], issues: [] }) };
+  const { store, deps } = setup('area', fakeGeocode(HOME), leaky);
+  const id = store.create().id;
+  await runPipeline({ id, text: '42 Example Street, Columbus' }, deps);
+  assert.equal(fs.existsSync(store.picturePath(id)), false);
+});

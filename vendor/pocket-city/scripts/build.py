@@ -75,14 +75,14 @@ def main():
     lm = open(a.landmarks, encoding='utf-8').read() if a.landmarks else '/* no hand-built landmarks */'
     data = 'const SCENE=' + json.dumps(scene, ensure_ascii=False, separators=(',', ':')) + ';\nconst CITY=' + json.dumps(city, ensure_ascii=False, separators=(',', ':')) + ';'
     def block(i, t):
-        t = t.replace('</script', '<' + chr(92) + '/script')
+        t = re.sub(r'</(script)', lambda m: '<' + chr(92) + '/' + m.group(1), t, flags=re.I)   # any case closes the tag
         return '<script type="text/plain" id="' + i + '">\n' + t + '\n</script>\n'
     tpl = open(os.path.join(ASSETS, 'template.html'), encoding='utf-8').read()
     meta = {k: scene['meta'][k] for k in ('lat', 'lon', 'size', 'rotation', 'osm_base')}
     parts = [block('projection', kit('projection')), block('models', kit('models')), block('streetFigures', kit('streetFigures')),
              block('data', data), block('landmarks', lm), block('city', kit('city')), block('foliage', kit('foliage')), block('painter', kit('painter')),
              '<script type="application/json" id="cityData">' + json.dumps(city, ensure_ascii=False).replace('</', '<\\/') + '</script>\n',
-             '<script type="application/json" id="sceneMeta">' + json.dumps(meta) + '</script>\n',
+             '<script type="application/json" id="sceneMeta">' + json.dumps(meta).replace('</', '<' + chr(92) + '/') + '</script>\n',
              '<script>\n' + open(os.path.join(ASSETS, 'page.js'), encoding='utf-8').read() + '\n</script>\n</body></html>\n']
     html = tpl.replace('<!--POCKET-CITY-BLOCKS-->', ''.join(parts))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or '.', exist_ok=True)

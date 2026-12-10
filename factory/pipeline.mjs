@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkInput, looksPersonal, driveSide } from './fence.mjs';
-import { areaCenter, AREA_SIZE, metresBetween, scrubScene, areaLabel, publicLabel, findLeaks } from './privacy.mjs';
+import { areaCenter, AREA_SIZE, metresBetween, scrubScene, areaLabel, publicLabel, findLeaks, homeSecrets, stripMarkup } from './privacy.mjs';
 import { composeCity, applyFixes } from './city.mjs';
 import { makeKit } from './kit.mjs';
 
@@ -13,6 +13,16 @@ export const STEPS = ['Check what was typed', 'Find the place', 'Fetch the map',
 
 const PUBLIC_SIZE = 200;
 const MAX_HTML = 6 << 20;
+
+// The square's own report, in words. Near a home no landmark is named: a name narrows down where the home is.
+export function plotIssues(plot, area) {
+  const list = [];
+  if (!area && plot.moved_m > 1 && plot.famous_inside?.length)
+    list.push({ status: 'fixed', text: `The square moved ${Math.round(plot.moved_m)} m so that ${plot.famous_inside.slice(0, 2).join(' and ')} sit wholly inside.` });
+  for (const name of plot.famous_cut || [])
+    list.push({ status: 'not-done', text: area ? 'The edge of the square cuts a landmark. It is drawn as it falls (best effort).' : `The edge of the square cuts ${name}. It is drawn as it falls (best effort).` });
+  return stripMarkup(list);
+}
 
 class Stop extends Error { constructor(status, reason) { super(reason); this.status = status; } }
 
@@ -47,15 +57,12 @@ export async function runPipeline({ id, text }, deps) {
     const where = await step('Find the place', async () => {
       const place = await deps.geocode(input.text, input);
       if (!place || !Number.isFinite(+place.lat)) { store.update(id, { label: 'A place the map does not know' }); throw new Stop('refused', 'We could not find that place on OpenStreetMap. Try a town, a neighbourhood, a landmark or a full address.'); }
-      const area = looksPersonal(input.text, place);
+      const area = looksPersonal(input.text, place, input);
       const a = place.address || {};
-      if (area) {
-        secrets = [input.text, [a.house_number, a.road].filter(Boolean).join(' '), a.road, a.neighbourhood, a.quarter, a.suburb,
-          (+place.lat).toFixed(4), (+place.lon).toFixed(4)].filter(Boolean);
-      }
+      if (area) secrets = homeSecrets(input.text, place);
       const center = area ? areaCenter(+place.lat, +place.lon) : { lat: +place.lat, lon: +place.lon };
-      const label = area ? areaLabel(place) : publicLabel(place);
-      const region = [a.city || a.town || a.village || a.county, a.state || a.country].filter(Boolean).join(', ');
+      const label = stripMarkup(area ? areaLabel(place) : publicLabel(place));
+      const region = stripMarkup([a.city || a.town || a.village || a.county, a.state || a.country].filter(Boolean).join(', '));
       store.update(id, { label, area, center });
       if (area) addIssues([{ status: 'fixed', text: 'This looks like a home address, so the drawing shows the neighbourhood near it, not the house. No street names or house numbers are drawn.' }]);
       return { area, center, label, region, cc: a.country_code, home: area ? { lat: +place.lat, lon: +place.lon } : null };
@@ -80,11 +87,7 @@ export async function runPipeline({ id, text }, deps) {
       const plot = JSON.parse(fs.readFileSync(f('plot.json'), 'utf8'));
       if (where.area && metresBetween(where.home, plot) <= AREA_SIZE / Math.SQRT2 + 15)
         throw new Stop('withheld', 'The square came too close to the address, so the drawing was stopped.');
-      const list = [];
-      if (!where.area && plot.moved_m > 1 && plot.famous_inside?.length)
-        list.push({ status: 'fixed', text: `The square moved ${Math.round(plot.moved_m)} m so that ${plot.famous_inside.slice(0, 2).join(' and ')} sit wholly inside.` });
-      for (const name of plot.famous_cut || []) list.push({ status: 'not-done', text: `The edge of the square cuts ${name}. It is drawn as it falls (best effort).` });
-      addIssues(list);
+      addIssues(plotIssues(plot, where.area));
     });
 
     const scene = await step('Build the scene', async () => {
@@ -97,7 +100,7 @@ export async function runPipeline({ id, text }, deps) {
       return s;
     });
 
-    await step('Leave out names', () => fs.writeFileSync(f('scene.json'), JSON.stringify(scrubScene(scene, { label: where.label, area: where.area }))));
+    await step('Leave out names', () => fs.writeFileSync(f('scene.json'), JSON.stringify(stripMarkup(scrubScene(scene, { label: where.label, area: where.area })))));
     fs.rmSync(f('osm.json'), { force: true });   // the raw map around a home is not kept a moment longer than needed
 
     const ctx = { run: id, label: where.label, region: where.region, cc: where.cc, lat: where.center.lat, area: where.area };
@@ -108,11 +111,12 @@ export async function runPipeline({ id, text }, deps) {
     });
 
     const draw = async l => {
-      fs.writeFileSync(f('city.json'), JSON.stringify(composeCity(l, ctx), null, 1));
+      fs.writeFileSync(f('city.json'), JSON.stringify(stripMarkup(composeCity(l, ctx)), null, 1));
       await kit.build(f('scene.json'), f('city.json'), f('drawing.html'));
     };
     await step('Draw it', () => draw(look));
 
+    let picture;
     await step('Check the picture', async () => {
       const shot = async () => {
         let errors = '';
@@ -125,7 +129,7 @@ export async function runPipeline({ id, text }, deps) {
       const c = await judgment.checkPicture(ctx, png);
       usd += c.usd; store.update(id, { usd }); addIssues(c.issues || []);
       if (c.fixes?.length) { look = applyFixes(look, c.fixes); await draw(look); ({ png } = await shot()); }
-      fs.writeFileSync(store.picturePath(id), png);
+      picture = png;   // kept until the final check passes
     });
 
     // FinalCheck (Factory.tla): nothing reaches Publish without passing this
@@ -137,7 +141,7 @@ export async function runPipeline({ id, text }, deps) {
     });
 
     // Publish (Factory.tla)
-    await step('Publish', () => store.publish(id, html));
+    await step('Publish', () => { fs.writeFileSync(store.picturePath(id), picture); store.publish(id, html); });
     store.update(id, { status: 'done', finished: new Date().toISOString() });
   } catch (e) {
     const status = e instanceof Stop ? e.status : 'failed';

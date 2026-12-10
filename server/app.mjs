@@ -11,7 +11,8 @@ const WEB = path.join(ROOT, 'web');
 const DAY = 24 * 3600 * 1000;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const BOARD_CSP = "default-src 'self'; img-src 'self' data:; frame-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'";
-const DRAWING_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'";
+// sandbox: a drawing gets an opaque origin, so even a script that got in could not read the board or its cookie
+const DRAWING_CSP = "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'";
 
 // What the board may see of a run: never anything typed, because nothing typed is stored.
 const PUBLIC_FIELDS = ['id', 'status', 'label', 'area', 'created', 'started', 'finished', 'steps', 'issues', 'usd', 'reason', 'share'];
@@ -72,9 +73,10 @@ export function createApp({ cfg, store, ledger, queue }) {
         const ip = req.socket.remoteAddress, f = failures.get(ip);
         if (f && f.n >= 10 && f.until > Date.now()) return send(res, 429, 'Too many tries. Wait fifteen minutes.', 'text/plain');
         if (!sameOrigin(req)) return send(res, 403, 'Forbidden', 'text/plain');
+        // count the guess before reading it, so guesses sent all at once cannot slip past the limit
+        failures.set(ip, { n: (f && f.until > Date.now() ? f.n : 0) + 1, until: Date.now() + 15 * 60_000 });
         const pw = new URLSearchParams(await body(req)).get('password');
         if (!pwOk(pw)) {
-          failures.set(ip, { n: (f && f.until > Date.now() ? f.n : 0) + 1, until: Date.now() + 15 * 60_000 });
           return send(res, 401, fs.readFileSync(path.join(WEB, 'login.html'), 'utf8').replace('<!--error-->', '<p class="error" role="alert">That is not the password.</p>'), TYPES['.html'], { 'content-security-policy': BOARD_CSP });
         }
         failures.delete(ip);
@@ -107,6 +109,7 @@ export function createApp({ cfg, store, ledger, queue }) {
         const r = store.get(one[1]);
         if (!r) return send(res, 404, { error: 'No such run.' });
         if (!one[2]) return send(res, 200, view(r));
+        if (r.status !== 'done') return send(res, 404, { error: 'Not drawn.' });   // nothing unchecked is ever served
         const f = one[2] === '/drawing' ? store.drawingPath(r.id) : store.picturePath(r.id);
         if (!fs.existsSync(f)) return send(res, 404, { error: 'Not drawn.' });
         if (one[2] === '/picture') return send(res, 200, fs.readFileSync(f), TYPES['.png'], { 'cache-control': 'private, max-age=3600' });

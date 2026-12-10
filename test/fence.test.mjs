@@ -37,3 +37,18 @@ test('traffic side comes from the country', () => {
   assert.equal(driveSide('gb'), 'left'); assert.equal(driveSide('JP'), 'left');
   assert.equal(driveSide('us'), 'right'); assert.equal(driveSide(undefined), 'right');
 });
+
+test('a house number after the street name is personal too', () => {
+  for (const t of ['Hauptstraße 12, Berlin', 'Via Roma 10, Milano', 'Main St 12', '12/3 Main St', 'Rue de Rivoli 99'])
+    assert.equal(looksPersonal(t, { addresstype: 'road' }), true, t);
+  assert.equal(looksPersonal('District 9, Paris', { addresstype: 'suburb' }), true, 'cautious: a number after a word counts');
+});
+
+test('typed coordinates are always treated as a home: they can point at one', () => {
+  assert.equal(looksPersonal('39.9676, -83.0025', { addresstype: 'park' }, { coords: true }), true);
+});
+
+test('anything but text is refused', () => {
+  assert.equal(checkInput({}).ok, false);
+  assert.equal(checkInput(['Paris']).ok, false);
+});

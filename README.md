@@ -58,23 +58,32 @@ and the run says so in its issues. To switch it on:
 Only real places: a place OpenStreetMap cannot find, or where almost nothing is mapped, is refused with a reason.
 What was typed is used once, to look the place up, and is never stored, logged, or shown to the model.
 
-**The home rule.** A house number in what was typed, or a house in what the geocoder found, makes it a home. Then:
+**The home rule.** A house number in what was typed (before the street, "42 Elm St", or after it, "Hauptstraße 12"),
+typed coordinates, or a house in what the geocoder found, makes it a home. Then:
 
 - the square's centre is the centre of the 400 m grid cell just north of the home's cell, so the home is always
   200 to 630 m away: outside the 240 m square, inside the same neighbourhood; every home in a cell gets the same square;
 - the square never slides (the kit slides squares to fit landmarks), and the placed square is checked against the home;
-- every name leaves the scene: streets, buildings, shops; the page names only the town ("Near Columbus, Ohio");
+- every name and ref leaves the scene, wherever it sits: streets, buildings, shops, bus stops, memorials; the page
+  names only the town ("Near Columbus, Ohio"), and the run's own notes name no landmark near the home;
 - the raw map around the home is deleted as soon as the scene is built.
 
 **Guardrails: what every run must pass.** The model's answers are fenced: colours must be hex, storeys 1 to 12, only
 known facades and roofs, and every season's fact must cite a page its own search returned. The final check scans the
-finished file for any part of the address (the typed text, house number and street, neighbourhood, coordinates) and
-withholds the drawing if it finds one; nothing from a withheld run is kept.
+finished file for any part of the address (the typed text, house number and street, the street's usual abbreviations,
+neighbourhood, coordinates) and withholds the drawing if it finds one; nothing from a withheld run is kept, and the
+check picture is saved only once the run is published.
+
+**Names from the map are data, not markup.** OpenStreetMap can be edited by anyone, so `<` and `>` are taken out of
+every name before it reaches a drawing, and the kit escapes `</script` in any case.
 
 **Budget.** Every model call reserves its worst case before it is sent and settles its real cost after (from the
 usage the API reports, at the published prices). A call that would pass `TOTAL_CAP_USD` ($100, ever) or `RUN_CAP_USD`
 (one drawing) is never sent; that step runs without the model and the run says so. The ledger survives restarts; a
-reservation left open by a crash counts as spent. One drawing at a time, `RUNS_PER_DAY` a day, a short queue.
+reservation left open by a crash counts as spent, and a ledger that cannot be read stops the site instead of starting
+again from $0. `MARGIN_USD` ($1) is kept back below the cap for a call that costs more than its worst case; the SDK
+never retries on its own, so no attempt is billed without being settled. Pattern B reserves its whole `--budget` in
+the same ledger before the agent starts. One drawing at a time, `RUNS_PER_DAY` a day, a short queue.
 
 **Formal verification.** `verification/Factory.tla` models runs interleaving in any order and checks two invariants:
 the budget is never passed (`NeverOverCap`) and a drawing carrying an address is never published (`NoLeakPublished`).
@@ -92,7 +101,9 @@ the TLC tests are reported as skipped, never as passed.
 `SITE_PASSWORD` in the dashboard; `SESSION_SECRET` is generated. Leave `MODEL_MODE` off until spend is approved.
 
 Share links (`/d/<token>`) open a drawing without the password when `SHARE_PUBLIC=true`; the token is 144 random bits.
-Drawings are served with a strict content policy (no network access from the page).
+Drawings are served sandboxed (`sandbox allow-scripts`: an opaque origin, so a drawing's script cannot read the board
+or its cookie) with no network access. Sign-in counts each guess before checking it: ten wrong in fifteen minutes from
+one address locks that address.
 
 ## Licence
 
@@ -106,3 +117,8 @@ Map data © OpenStreetMap contributors (ODbL), credited in every drawing.
   client, but structured output together with web search, and the real cost per drawing, are unmeasured.
 - Pattern B has never run.
 - The gardener drafts to a file; turning a draft into a pull request is by hand.
+- Behind a hosting proxy every visitor may share one address, so ten wrong passwords from anyone would lock everyone
+  out for fifteen minutes. Check what `remoteAddress` is on the host before going live.
+- Cookies cannot be revoked one by one: changing `SESSION_SECRET` signs everyone out.
+- Every board poll reads every run file; fine for hundreds of runs, not for many thousands.
+- A neighbourhood literally named like a word in the page template (for example "Center") withholds the drawing.

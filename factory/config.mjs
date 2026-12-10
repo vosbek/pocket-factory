@@ -27,6 +27,7 @@ export function loadConfig(env = process.env) {
     // budget: the whole site may spend TOTAL_CAP_USD, ever; one run may spend RUN_CAP_USD
     totalCapUsd: num(env.TOTAL_CAP_USD, 100),
     runCapUsd: num(env.RUN_CAP_USD, 0.75),
+    marginUsd: num(env.MARGIN_USD, 1),   // kept back from the total, for a call that costs more than its worst case
     runsPerDay: num(env.RUNS_PER_DAY, 25),
     queueMax: num(env.QUEUE_MAX, 10),
     // the model

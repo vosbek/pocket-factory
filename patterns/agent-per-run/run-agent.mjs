@@ -12,7 +12,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fenceTool, TOOLS } from './fence.mjs';
 import { checkInput, looksPersonal } from '../../factory/fence.mjs';
-import { areaCenter, areaLabel, publicLabel, findLeaks, AREA_SIZE } from '../../factory/privacy.mjs';
+import { areaCenter, areaLabel, publicLabel, findLeaks, homeSecrets, AREA_SIZE } from '../../factory/privacy.mjs';
+import { openLedger } from '../../factory/ledger.mjs';
 import { loadConfig } from '../../factory/config.mjs';
 import { makeGeocoder } from '../../factory/geocode.mjs';
 
@@ -32,12 +33,15 @@ const input = checkInput(text);
 if (!input.ok) { console.error(input.reason); process.exit(1); }
 const place = await makeGeocoder(cfg)(input.text, input);
 if (!place) { console.error('We could not find that place on OpenStreetMap.'); process.exit(1); }
-const area = looksPersonal(input.text, place);
+const area = looksPersonal(input.text, place, input);
 const c = area ? areaCenter(+place.lat, +place.lon) : { lat: +place.lat, lon: +place.lon };
 const label = area ? areaLabel(place) : publicLabel(place);
-const a = place.address || {};
-const secrets = area ? [input.text, [a.house_number, a.road].filter(Boolean).join(' '), a.road, a.neighbourhood, a.quarter, a.suburb,
-  (+place.lat).toFixed(4), (+place.lon).toFixed(4)].filter(Boolean) : [];
+const secrets = area ? homeSecrets(input.text, place) : [];
+
+// The same ledger and the same $100 cap as the site: the whole budget for this run is reserved before the agent starts.
+const ledger = openLedger(path.join(cfg.dataDir, 'ledger.json'), { ...cfg, runCapUsd: budget });
+const hold = ledger.reserve(`agent-${Date.now().toString(36)}`, budget);
+if (!hold.ok) { console.error(hold.reason); process.exit(1); }
 
 // A fresh run folder with its own copy of the kit; the agent works only in here.
 const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-agent-'));
@@ -53,6 +57,7 @@ Be economical: at most three web searches, one render to check, one round of fix
 
 const { query } = await import('@anthropic-ai/claude-agent-sdk');
 let result;
+try {
 for await (const m of query({ prompt, options: {
   cwd, model: process.env.AGENT_MODEL || 'claude-sonnet-5-5', tools: TOOLS, permissionMode: 'default', settingSources: [],
   maxTurns: 60, maxBudgetUsd: budget,
@@ -60,6 +65,10 @@ for await (const m of query({ prompt, options: {
 } })) {
   if (m.type === 'result') result = m;
   else if (m.type === 'assistant') process.stdout.write('.');
+}
+} finally {
+  // what the SDK reports, or the whole reservation when it reports nothing (the safe side)
+  ledger.settle(hold.id, Number.isFinite(result?.total_cost_usd) ? result.total_cost_usd : budget, 'pattern B agent run');
 }
 console.log(`\n${result?.subtype ?? 'no result'}: $${(result?.total_cost_usd ?? 0).toFixed(2)}`);
 

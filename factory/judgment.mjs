@@ -5,8 +5,11 @@
 // With the model off, both return the plain default at no cost. Every call reserves its worst case first.
 import { costOf, worstCase } from './ledger.mjs';
 
-const RESEARCH_MAX_IN = 80_000, RESEARCH_MAX_OUT = 3_000;   // web search results count as input
+// Web search results count as input, and every sampling round re-reads them: up to four rounds of three searches.
+const RESEARCH_MAX_IN = 300_000, RESEARCH_MAX_OUT = 3_000;
 const CHECK_MAX_IN = 4_000, CHECK_MAX_OUT = 800;
+// No retries inside the SDK: a retried attempt can be billed and never settled in the ledger.
+export const CLIENT_OPTIONS = { maxRetries: 0, timeout: 180_000 };
 
 const FACADES = ['house', 'apartment', 'brick', 'stucco', 'painted', 'timber', 'office', 'plain', 'civic', 'warehouse', 'shophouse'];
 const ROOFS = ['auto', 'flat', 'gabled', 'hipped', 'pyramidal'];
@@ -82,13 +85,15 @@ function cleanLook(raw, ctx, searched) {
   return { look, issues };
 }
 
+export const RESEARCH_WORST_USD = worstCase('claude-sonnet-5-5', RESEARCH_MAX_IN, RESEARCH_MAX_OUT, 3);
+
 export function makeJudgment(cfg, ledger, deps = {}) {
   let client = null;
   const getClient = async () => {
     if (client) return client;
     if (deps.client) return (client = deps.client());
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    return (client = new Anthropic());
+    return (client = new Anthropic(CLIENT_OPTIONS));
   };
 
   // One model call inside the budget: reserve, send, settle. Returns { message, usd } or { issue }.

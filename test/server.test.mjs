@@ -103,6 +103,30 @@ test('every answer carries the safety headers', async () => {
   assert.match(res.headers.get('x-frame-options'), /SAMEORIGIN/);
 });
 
+test('a drawing runs in a sandbox, so its scripts cannot reach the board', async () => {
+  const r = store.list().find(x => x.share);
+  const res = await fetch(`${base}/d/${r.share}`);
+  assert.match(res.headers.get('content-security-policy'), /sandbox allow-scripts(;|$)/);
+  const cookie = cookieOf(await login());
+  const own = await api(`/api/runs/${r.id}/drawing`, cookie);
+  assert.match(own.headers.get('content-security-policy'), /sandbox allow-scripts/);
+});
+
+test('the picture of a run that is not done is never served', async () => {
+  const cookie = cookieOf(await login());
+  const r = store.create();
+  fs.writeFileSync(store.picturePath(r.id), Buffer.from([0x89, 0x50]));
+  assert.equal((await api(`/api/runs/${r.id}/picture`, cookie)).status, 404);
+});
+
+test('a drawing may start its own worker: without one it cannot draw', async () => {
+  const r = store.list().find(x => x.share);
+  const csp = (await fetch(`${base}/d/${r.share}`)).headers.get('content-security-policy');
+  assert.match(csp, /worker-src blob:/);
+  assert.doesNotMatch(csp, /unsafe-eval/);
+});
+
+// last: it locks sign-in for the rest of the file
 test('ten wrong passwords in a row lock sign-in for a while', async () => {
   for (let i = 0; i < 10; i++) await login('wrong');
   assert.equal((await login()).status, 429);
